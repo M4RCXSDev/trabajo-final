@@ -1,0 +1,150 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOLPERU - Trabajadores</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">SOLPERU</a>
+
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="trabajadores.html">Trabajadores</a></li>
+                    <li class="nav-item"><a class="nav-link" href="comites.html">Comités</a></li>
+                    <li class="nav-item"><a class="nav-link" href="procesos.html">Procesos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="candidatos.html">Candidatos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="propuestas.html">Propuestas</a></li>
+                    <li class="nav-item"><a class="nav-link" href="votaciones.html">Votaciones</a></li>
+                    <li class="nav-item"><a class="nav-link" href="resultados.html">Resultados</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+
+        <h2 class="text-center mb-4">Gestión de Trabajadores</h2>
+
+        <!-- Buscar -->
+        <div class="mb-3">
+            <label class="form-label">Buscar trabajador</label>
+            <input type="text" id="buscarTrabajador" class="form-control"
+                   placeholder="Buscar por DNI, apellidos o nombres">
+        </div>
+
+        <!-- Formulario -->
+        <div class="card mb-4">
+            <div class="card-header">
+                Registrar trabajador
+            </div>
+
+            <div class="card-body">
+                <form id="formTrabajador">
+
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">DNI</label>
+                            <input type="text" id="dni" class="form-control"
+                                   maxlength="8" pattern="[0-9]{8}" required>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Apellidos</label>
+                            <input type="text" id="apellidos" class="form-control" required>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Nombres</label>
+                            <input type="text" id="nombres" class="form-control" required>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Género</label>
+                            <select id="genero" class="form-select" required>
+                                <option value="">Seleccione</option>
+                                <option value="MASCULINO">Masculino</option>
+                                <option value="FEMENINO">Femenino</option>
+                                <option value="OTRO">Otro</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Fecha de nacimiento</label>
+                            <input type="date" id="fecha_nacimiento"
+                                   class="form-control" required>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Tipo de contrato</label>
+                            <select id="tipo_contrato" class="form-select" required>
+                                <option value="">Seleccione</option>
+                                <option value="DIRECTO">Directo</option>
+                                <option value="TERCERO">Tercero</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        Registrar trabajador
+                    </button>
+
+                    <button type="reset" class="btn btn-secondary">
+                        Limpiar
+                    </button>
+
+                </form>
+            </div>
+        </div>
+
+        <!-- Tabla -->
+        <div class="card">
+            <div class="card-header">
+                Lista de trabajadores
+            </div>
+
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>ID</th>
+                                <th>DNI</th>
+                                <th>Apellidos</th>
+                                <th>Nombres</th>
+                                <th>Género</th>
+                                <th>Fecha nacimiento</th>
+                                <th>Contrato</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="cuerpoTabla"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="./js/trabajadores.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
